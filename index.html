@@ -4,58 +4,89 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ViralForge AI</title>
+<meta name="description" content="ViralForge AI analyse des videos grace a l'IA multimodale, detecte automatiquement les meilleurs moments, genere sous-titres et legendes, puis prepare la publication sur TikTok.">
 <style>
-  :root {
-    color-scheme: light dark;
-  }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    max-width: 720px;
-    margin: 0 auto;
-    padding: 3rem 1.5rem;
-    line-height: 1.6;
-    color: #1a1a1a;
-    background: #ffffff;
-  }
-  @media (prefers-color-scheme: dark) {
-    body { color: #e5e5e5; background: #121212; }
-    a { color: #7ab8ff; }
-  }
-  h1 { font-size: 1.75rem; margin-bottom: 0.5rem; }
-  p { margin: 1rem 0; }
-  nav {
-    margin-top: 2rem;
-    padding-top: 1.5rem;
-    border-top: 1px solid #ddd;
-  }
-  nav a { margin-right: 1.5rem; }
-  a { color: #0057cc; text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  footer {
-    margin-top: 3rem;
-    font-size: 0.85rem;
-    color: #777;
-  }
+:root { --bg: #0f0f11; --bg-alt: #17171a; --card: #1c1c20; --text: #f2f2f3; --text-muted: #a3a3ab; --accent: #7c3aed; --accent-2: #ff0050; --border: #2a2a30; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+header { position: sticky; top: 0; z-index: 10; background: rgba(15,15,17,0.9); border-bottom: 1px solid var(--border); }
+nav { max-width: 1080px; margin: 0 auto; padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.1rem; color: var(--text); }
+.logo-badge { width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, var(--accent-2), var(--accent)); display: flex; align-items: center; justify-content: center; font-size: 0.85rem; font-weight: 800; color: #fff; }
+.nav-links { display: flex; gap: 20px; flex-wrap: wrap; font-size: 0.95rem; }
+.nav-links a { color: var(--text-muted); }
+.nav-links a:hover { color: var(--text); }
+main { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+.hero { text-align: center; padding: 80px 0 60px; }
+.hero h1 { font-size: 2.6rem; margin: 0 0 20px; line-height: 1.15; }
+.hero h1 span { background: linear-gradient(135deg, var(--accent-2), var(--accent)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero p { font-size: 1.15rem; color: var(--text-muted); max-width: 640px; margin: 0 auto; }
+section { padding: 56px 0; border-top: 1px solid var(--border); }
+section h2 { font-size: 1.6rem; margin-bottom: 8px; }
+section .lead { color: var(--text-muted); margin-bottom: 32px; max-width: 640px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 22px; }
+.card h3 { margin: 0 0 8px; font-size: 1.05rem; }
+.card p { color: var(--text-muted); margin: 0; font-size: 0.95rem; }
+.steps { display: flex; flex-direction: column; gap: 18px; }
+.step { display: flex; gap: 16px; align-items: flex-start; }
+.step-num { flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%; background: var(--bg-alt); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--accent); }
+.step h3 { margin: 0 0 4px; font-size: 1rem; }
+.step p { margin: 0; color: var(--text-muted); font-size: 0.95rem; }
+footer { border-top: 1px solid var(--border); padding: 32px 24px 40px; text-align: center; color: var(--text-muted); font-size: 0.9rem; }
+.footer-links { display: flex; justify-content: center; gap: 24px; margin-bottom: 16px; flex-wrap: wrap; }
+.footer-links a { color: var(--text); font-weight: 500; }
 </style>
 </head>
 <body>
-  <h1>ViralForge AI</h1>
-  <p>
-    ViralForge AI est une plateforme d'analyse multimodale qui transforme des vidéos YouTube
-    en clips courts optimisés pour TikTok.
-  </p>
-  <p>
-    Le code source du projet est disponible sur
-    <a href="https://github.com/pisellimikael68-wq/viralforge-ai" target="_blank" rel="noopener noreferrer">GitHub</a>.
-  </p>
-
-  <nav>
-    <a href="terms.html">Conditions d'utilisation</a>
-    <a href="privacy.html">Politique de confidentialité</a>
-  </nav>
-
-  <footer>
-    &copy; 2026 ViralForge AI — projet en phase de développement.
-  </footer>
+<header>
+<nav>
+<div class="logo"><span class="logo-badge">VF</span>ViralForge AI</div>
+<div class="nav-links">
+<a href="#fonctionnalites">Fonctionnalites</a>
+<a href="#comment-ca-marche">Comment ca marche</a>
+<a href="terms.html">Conditions d'utilisation</a>
+<a href="privacy.html">Politique de confidentialite</a>
+</div>
+</nav>
+</header>
+<main>
+<section class="hero" style="border-top:none;">
+<h1>Vos meilleures videos, <span>pretes pour TikTok</span></h1>
+<p>ViralForge AI analyse des videos grace a l'intelligence artificielle multimodale, repere automatiquement les moments les plus marquants, genere sous-titres et legendes, et prepare la publication sur TikTok, sans montage manuel.</p>
+</section>
+<section id="fonctionnalites">
+<h2>Fonctionnalites</h2>
+<p class="lead">Un pipeline complet, de la video source au brouillon TikTok pret a publier.</p>
+<div class="grid">
+<div class="card"><h3>Analyse multimodale</h3><p>Detection des coupures de plan, des pics d'energie audio et de la parole pour identifier les segments les plus interessants d'une video.</p></div>
+<div class="card"><h3>Selection de clips</h3><p>Suggestions automatiques de segments, avec possibilite d'ajuster manuellement le debut et la fin de chaque clip.</p></div>
+<div class="card"><h3>Sous-titres automatiques</h3><p>Transcription et incrustation de sous-titres synchronises, generes directement a partir de l'audio du clip.</p></div>
+<div class="card"><h3>Legende editoriale</h3><p>Generation d'une accroche originale pour chaque clip, distincte du contenu source, pour donner un angle editorial propre.</p></div>
+<div class="card"><h3>Connexion TikTok securisee</h3><p>Authentification OAuth officielle via TikTok Login Kit. Aucun mot de passe TikTok n'est jamais demande ou stocke.</p></div>
+<div class="card"><h3>Publication en brouillon</h3><p>Chaque clip est envoye en brouillon dans la boite de reception TikTok du createur, qui garde le controle final de la publication.</p></div>
+</div>
+</section>
+<section id="comment-ca-marche">
+<h2>Comment ca marche</h2>
+<p class="lead">Quatre etapes, du telechargement de la video source a la publication.</p>
+<div class="steps">
+<div class="step"><div class="step-num">1</div><div><h3>Import de la video source</h3><p>L'utilisateur fournit une video dont il possede les droits ou l'autorisation d'exploitation.</p></div></div>
+<div class="step"><div class="step-num">2</div><div><h3>Analyse et selection</h3><p>Le moteur d'analyse identifie les segments les plus pertinents ; l'utilisateur valide ou ajuste la selection.</p></div></div>
+<div class="step"><div class="step-num">3</div><div><h3>Sous-titres et legende</h3><p>Generation automatique des sous-titres et d'une accroche editoriale originale pour le clip.</p></div></div>
+<div class="step"><div class="step-num">4</div><div><h3>Brouillon TikTok</h3><p>Le clip est envoye en brouillon dans la boite de reception TikTok du compte connecte ; l'utilisateur publie lui-meme depuis l'application TikTok.</p></div></div>
+</div>
+</section>
+</main>
+<footer>
+<div class="footer-links">
+<a href="terms.html">Conditions d'utilisation</a>
+<a href="privacy.html">Politique de confidentialite</a>
+<a href="https://github.com/pisellimikael68-wq/viralforge-ai">Code source</a>
+</div>
+© 2026 ViralForge AI
+</footer>
 </body>
 </html>
